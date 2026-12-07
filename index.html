@@ -17,17 +17,102 @@ font-family:"Montserrat", sans-serif;
 
 body{
 background:#071022;
-
 }
 
+/* হেডার স্টাইল: পিসিতে মাঝখানে টাইটেল ও কোণায় ঘড়ি, মোবাইল/ট্যাবে নিচে ঘড়ি */
 header{
 background:#111;
 color:white;
-padding:20px;
-text-align:center;
-font-size:28px;
-font-weight:bold;
+padding:16px 24px;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+border-bottom:1px solid rgba(34, 197, 94, 0.25);
+min-height:64px;
 }
+
+.brand-title{
+font-size:22px;
+font-weight:bold;
+letter-spacing:2px;
+text-align:center;
+}
+
+/* স্লিম ও কম্প্যাক্ট লাইভ ঘড়ি (পিসিতে ডান কোণায় থাকবে) */
+.live-clock-pill{
+position:absolute;
+right:24px;
+top:50%;
+transform:translateY(-50%);
+background:#162236;
+border:1px solid #22c55e;
+box-shadow:0 0 10px rgba(34, 197, 94, 0.25);
+border-radius:50px;
+padding:5px 14px;
+display:inline-flex;
+align-items:center;
+gap:8px;
+}
+
+.live-dot{
+height:7px;
+width:7px;
+background-color:#22c55e;
+border-radius:50%;
+display:inline-block;
+animation:blink 1.2s infinite;
+}
+
+@keyframes blink {
+0%, 100% { opacity:1; box-shadow:0 0 5px #22c55e; }
+50% { opacity:0.3; box-shadow:none; }
+}
+
+.clock-time{
+color:#ffffff;
+font-size:13px;
+font-weight:700;
+letter-spacing:0.6px;
+}
+
+.clock-ampm{
+font-size:9.5px;
+background:#22c55e;
+color:#071022;
+padding:1px 5px;
+border-radius:4px;
+font-weight:800;
+margin-left:3px;
+}
+
+.clock-divider{
+color:rgba(34, 197, 94, 0.5);
+font-size:12px;
+}
+
+.clock-date{
+color:#a7f3d0;
+font-size:11.5px;
+font-weight:500;
+}
+
+/* অ্যান্ড্রয়েড ফোন ও ট্যাবের জন্য: টাইটেলের নিচে সময় ও তারিখ */
+@media (max-width: 1024px) {
+header{
+flex-direction:column;
+gap:10px;
+padding:14px 12px;
+}
+.brand-title{
+font-size:20px;
+}
+.live-clock-pill{
+position:static;
+transform:none;
+}
+}
+
 .search-box{
 text-align:center;
 padding:20px;
@@ -56,6 +141,60 @@ cursor:pointer;
 .search-box button:hover{
 background:#444;
 }
+
+/* নোটিশ বার ও বর্ডারযুক্ত DOWNLOAD APP বাটন */
+.notice{
+background: linear-gradient(90deg, #0b1528 0%, #162236 50%, #0b1528 100%);
+border-top: 1px solid rgba(34, 197, 94, 0.35);
+border-bottom: 1px solid rgba(34, 197, 94, 0.35);
+display: flex;
+align-items: center;
+overflow: hidden;
+height: 38px;
+}
+
+.notice-badge{
+background: #16a34a;
+color: #ffffff;
+font-size: 11px;
+font-weight: 800;
+padding: 0 13px;
+height: 100%;
+display: flex;
+align-items: center;
+gap: 5px;
+letter-spacing: 0.8px;
+border-right: 1px solid rgba(255, 255, 255, 0.2);
+white-space: nowrap;
+}
+
+.notice marquee{
+color: #fef08a;
+font-size: 13.5px;
+font-weight: 600;
+letter-spacing: 0.3px;
+}
+
+.app-dl-btn{
+background: rgba(239, 68, 68, 0.16);
+color: #fca5a5 !important;
+border: 1px solid #ef4444;
+padding: 2px 9px;
+border-radius: 5px;
+font-size: 11.5px;
+font-weight: 800;
+margin-left: 6px;
+box-shadow: 0 0 8px rgba(239, 68, 68, 0.35);
+transition: 0.2s;
+display: inline-block;
+}
+
+.app-dl-btn:hover{
+background: #ef4444;
+color: #ffffff !important;
+box-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
+}
+
 nav{
 background:#22c55e;
 display:flex;
@@ -85,7 +224,7 @@ gap:20px;
 background:#1c283b;
 padding:30px;
 border-radius:10px;
-box-shadow:0 0 10px #22c55e  ;
+box-shadow:0 0 10px #22c55e;
 text-align:center;
 transition:0.3s;
 font-weight:bold;
@@ -93,15 +232,13 @@ font-weight:bold;
 
 .card:hover{
 transform:scale(1.05);
- background-color:#22c55e 
+background-color:#22c55e;
 }
 
 .card a{
 text-decoration:none;
 color:white;
 font-size:18px;
-
-
 }
 
 footer{
@@ -118,24 +255,40 @@ margin-top:37px;
 <body>
 
 <header>
-EINBRAINTON 
+    <div class="brand-title">EINBRAINTON</div>
+
+    <!-- লাইভ ঘড়ি ও তারিখ -->
+    <div class="live-clock-pill">
+        <span class="live-dot"></span>
+        <span class="clock-time">
+            <span id="clockTime">00:00:00</span><span class="clock-ampm" id="clockAmPm">AM</span>
+        </span>
+        <span class="clock-divider">|</span>
+        <span class="clock-date" id="clockDate">Loading...</span>
+    </div>
 </header>
+
 <div class="search-box">
 
 <form action="https://www.google.com/search" method="get">
 
 <input type="text" name="q" placeholder="Search on Google...">
 
-<button type="submit">&#128269</button>
+<button type="submit">&#128269;</button>
 
 </form>
 
 </div>
- <div class="notice">
-    <marquee behavior="scroll" direction="left" scrollamount="6">
-       <font color="yellow"> Download Our Official Android App " EBT ". Click here : <a href="https://ibrahim-200-c.github.io/EBT-App/" style="color: #e74c3c; text-decoration: none;" > DOWNLOAD App  </a> </font>
+
+<!-- নোটিশ বার -->
+<div class="notice">
+    <div class="notice-badge">📢 NOTICE</div>
+    <marquee behavior="scroll" direction="left" scrollamount="5" onmouseover="this.stop();" onmouseout="this.start();" ontouchstart="this.stop();" ontouchend="this.start();">
+        Download Our Official Android App <strong>"EBT"</strong>. Click here :
+        <a href="https://ibrahim-200-c.github.io/EBT-App/" class="app-dl-btn">⬇ DOWNLOAD APP</a>
     </marquee>
 </div>
+
 <nav>
 <a href="#">Home</a>
 <a href="#">About</a>
@@ -173,6 +326,36 @@ EINBRAINTON
 <footer>
 © 2026 EINBRAINTON | Developed by <font color="yellow "> Md. Ibrahim Khalil </font> 
 </footer>
+
+<!-- লাইভ ঘড়ি চালানোর জাভাস্ক্রিপ্ট -->
+<script>
+function updateLiveClock() {
+    const now = new Date();
+    
+    let hours = now.getHours();
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    
+    hours = hours % 12;
+    hours = hours ? hours : 12;
+    const formattedHours = String(hours).padStart(2, '0');
+    
+    document.getElementById('clockTime').textContent = `${formattedHours}:${minutes}:${seconds}`;
+    document.getElementById('clockAmPm').textContent = ampm;
+    
+    const dateOptions = { 
+        weekday: 'short', 
+        year: 'numeric', 
+        month: 'short', 
+        day: 'numeric' 
+    };
+    document.getElementById('clockDate').textContent = now.toLocaleDateString('en-US', dateOptions);
+}
+
+updateLiveClock();
+setInterval(updateLiveClock, 1000);
+</script>
 
 </body>
 </html>
